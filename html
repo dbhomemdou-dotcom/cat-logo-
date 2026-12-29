@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DB Homem — Catálogo</title>
+  <meta name="description" content="Catálogo DB Homem em Francisco Beltrão. Camisas, bermudas e combinações com elegância, versatilidade e praticidade." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0b0c;
+      --bg-card: #141416;
+      --bg-elevated: #1c1c1f;
+      --gold: #c9a86a;
+      --gold-soft: #e6cb96;
+      --text: #f5f3ee;
+      --text-muted: #a6a29a;
+      --border: rgba(201, 168, 106, 0.28);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-soft));
+      z-index: 120;
+      transition: width 0.1s linear;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      background: rgba(11, 11, 12, 0.76);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201, 168, 106, 0.16);
+      transition: background 0.35s var(--ease), border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    }
+    header.scrolled {
+      background: rgba(11, 11, 12, 0.95);
+      border-bottom-color: var(--border);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: 3.5px;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .logo span { color: var(--gold); }
+
+    nav { display: flex; gap: 26px; }
+    nav a {
+      position: relative;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.78rem;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+      padding-bottom: 4px;
+      transition: color 0.25s var(--ease);
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.3s var(--ease);
+    }
+    nav a:hover { color: var(--text); }
+    nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--gold);
+      padding: 6px 12px;
+      font-size: 0.76rem;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 124px 24px 76px;
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 10%, rgba(201, 168, 106, 0.18), transparent 65%),
+        var(--bg);
+    }
+
+    .hero-frame {
+      max-width: 840px;
+      width: 100%;
+      padding: 66px 34px;
+      border: 1px solid var(--border);
+      position: relative;
+      background: rgba(16, 16, 19, 0.45);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+      animation: heroReveal 0.9s var(--ease) both;
+    }
+    .hero-frame::before,
+    .hero-frame::after {
+      content: '';
+      position: absolute;
+      width: 36px;
+      height: 36px;
+      border-color: var(--gold);
+      border-style: solid;
+      transition: width 0.45s var(--ease), height 0.45s var(--ease);
+    }
+    .hero-frame::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+    .hero-frame::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+    .hero-frame:hover::before,
+    .hero-frame:hover::after { width: 52px; height: 52px; }
+
+    @keyframes heroReveal {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      color: var(--gold);
+      font-size: 1.5rem;
+      letter-spacing: 4.5px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.3rem, 8.2vw, 5.6rem);
+      font-weight: 600;
+      letter-spacing: 6.5px;
+      line-height: 1.05;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 560px;
+      margin: 0 auto 34px;
+      font-size: 0.95rem;
+      font-weight: 300;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 28px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: all 0.28s var(--ease);
+      cursor: pointer;
+      background: transparent;
+    }
+    .btn:hover { background: var(--gold); color: var(--bg); transform: translateY(-2px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-soft));
+      color: var(--bg);
+      border-color: var(--gold);
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(201, 168, 106, 0.22);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 14px 32px rgba(201, 168, 106, 0.34);
+      transform: translateY(-2px);
+    }
+
+    section {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 82px 24px;
+    }
+
+    .section-header { text-align: center; margin-bottom: 46px; }
+    .section-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 600;
+      letter-spacing: 3.5px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    .divider {
+      width: 76px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 14px auto 0;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .styles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 22px;
+    }
+
+    .style-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s var(--ease), border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+      cursor: pointer;
+    }
+    .style-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top, rgba(201, 168, 106, 0.14), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.35s var(--ease);
+    }
+    .style-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+    }
+    .style-card:hover::before { opacity: 1; }
+    .style-card h3 {
+      position: relative;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.85rem;
+      letter-spacing: 3px;
+      margin-bottom: 10px;
+    }
+    .style-card p { position: relative; font-size: 0.85rem; color: var(--text-muted); }
+
+    .look-builder {
+      background: linear-gradient(135deg, #161513 0%, #201c15 100%);
+      border: 1px solid var(--border);
+      padding: 42px 28px;
+      margin-top: 36px;
+      text-align: center;
+      box-shadow: inset 0 1px 0 rgba(230, 203, 150, 0.14);
+    }
+    .look-builder span {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      color: var(--gold);
+      font-size: 1.35rem;
+    }
+    .look-builder h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.05rem;
+      margin: 6px 0 10px;
+    }
+    .look-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    select, .search-input {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 16px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.82rem;
+      min-width: 225px;
+      outline: none;
+      transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    }
+    select:focus, .search-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201, 168, 106, 0.14);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 38px;
+    }
+    .filter-bar { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 9px 20px;
+      font-size: 0.76rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+    }
+    .filter-btn:hover, .filter-btn.active {
+      border-color: var(--gold);
+      background: var(--gold);
+      color: var(--bg);
+      font-weight: 600;
+      transform: translateY(-1px);
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(252px, 1fr));
+      gap: 22px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: cardEnter 0.55s var(--ease) forwards;
+      transition: border-color 0.3s var(--ease), transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    }
+    @keyframes cardEnter { to { opacity: 1; transform: translateY(0); } }
+    .product-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .product-visual {
+      height: 230px;
+      background: linear-gradient(160deg, #1b1b1e, #0f0f11);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      position: relative;
+      overflow: hidden;
+    }
+    .product-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s var(--ease);
+    }
+    .product-card:hover .product-visual img { transform: scale(1.06); }
+
+    .product-placeholder {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      letter-spacing: 3px;
+      color: rgba(201, 168, 106, 0.68);
+      text-transform: uppercase;
+      text-align: center;
+      padding: 0 16px;
+    }
+
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-size: 0.65rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      background: rgba(11, 11, 12, 0.88);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      z-index: 2;
+    }
+
+    .product-info { padding: 20px; }
+    .product-info h4 {
+      font-size: 0.95rem;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    .product-info p { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 16px; }
+
+    .product-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.72rem;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+    }
+    .btn-sm:hover { border-color: var(--gold); color: var(--gold); }
+
+    .product-link {
+      font-size: 0.74rem;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+      transition: transform 0.25s var(--ease), color 0.25s var(--ease);
+    }
+    .product-link:hover { color: var(--gold-soft); transform: translateX(3px); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+    .modal-backdrop.open { display: flex; animation: fadeIn 0.25s var(--ease); }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .modal {
+      background: var(--bg-elevated);
+      border: 1px solid var(--gold);
+      max-width: 460px;
+      width: 100%;
+      padding: 28px;
+      position: relative;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+      animation: modalUp 0.3s var(--ease);
+    }
+    @keyframes modalUp {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.45rem;
+      cursor: pointer;
+    }
+    .modal-close:hover { color: var(--gold); }
+
+    .sizes { display: flex; gap: 8px; margin: 14px 0 22px; }
+    .size-btn {
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: all 0.2s var(--ease);
+    }
+    .size-btn.active {
+      background: var(--gold);
+      color: var(--bg);
+      border-color: var(--gold);
+      font-weight: 600;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: #080809;
+      padding: 66px 24px 34px;
+      margin-top: 32px;
+    }
+    .footer-grid {
+      max-width: 1140px;
+      margin: 0 auto 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 28px;
+      text-align: center;
+    }
+    .footer-item h4 {
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--gold);
+      font-size: 1.35rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .footer-item p, .footer-item a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    .footer-item a:hover { color: var(--gold); }
+
+    .copy-btn {
+      margin-top: 10px;
+      background: transparent;
+      border: 1px solid rgba(201, 168, 106, 0.35);
+      color: var(--gold);
+      padding: 5px 12px;
+      font-size: 0.7rem;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+    .copy-btn:hover { background: var(--gold); color: var(--bg); }
+
+    .copyright { text-align: center; color: #5f5d57; font-size: 0.75rem; }
+
+    .float-actions {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 90;
+    }
+    .float-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: rgba(14, 14, 17, 0.92);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      text-decoration: none;
+      font-size: 0.8rem;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s var(--ease), background 0.25s var(--ease), color 0.25s var(--ease);
+    }
+    .float-btn:hover { transform: translateY(-3px); background: var(--gold); color: var(--bg); }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--bg-elevated);
+      border: 1px solid var(--gold);
+      color: var(--text);
+      padding: 10px 18px;
+      font-size: 0.8rem;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 300;
+      transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 720px) {
+      .menu-toggle { display: inline-block; }
+      nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        padding: 16px 24px;
+        gap: 14px;
+      }
+      nav.open { display: flex; }
+      .hero-frame { padding: 48px 22px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal, .product-card { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <header id="siteHeader">
+    <div class="nav-container">
+      <a href="#" class="logo">DB <span>HOMEM</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">Menu</button>
+      <nav id="navMenu">
+        <a href="#estilos">Guia de Estilos</a>
+        <a href="#colecao">Coleção</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-frame">
+        <div class="subtitle">catálogo</div>
+        <h1>DB HOMEM</h1>
+        <p>Para quem ama praticidade sem abrir mão do estilo. Uma combinação versátil, confortável e perfeita para o dia a dia.</p>
+        <a href="#colecao" class="btn btn-primary">Ver Coleção</a>
+      </div>
+    </section>
+
+    <section id="estilos" class="reveal">
+      <div class="section-header">
+        <h2>Guia de Estilos</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="styles-grid">
+        <div class="style-card" onclick="filterFromCard('social')">
+          <h3>SOCIAL</h3>
+          <p>Cortes alinhados e sofisticação para ocasiões que pedem presença.</p>
+        </div>
+        <div class="style-card" onclick="filterFromCard('casual')">
+          <h3>CASUAL</h3>
+          <p>Conforto e praticidade sem abrir mão da elegância no dia a dia.</p>
+        </div>
+        <div class="style-card" onclick="filterFromCard('classico')">
+          <h3>CLÁSSICO</h3>
+          <p>Peças atemporais com acabamento impecável e estilo Old Money.</p>
+        </div>
+      </div>
+
+      <div class="look-builder">
+        <span>Look Casual</span>
+        <h3>Praticidade sem abrir mão do estilo</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Monte sua combinação e consulte disponibilidade no WhatsApp.</p>
+        <div class="look-controls">
+          <select id="shirtSelect" aria-label="Escolher camisa"></select>
+          <select id="shortsSelect" aria-label="Escolher bermuda"></select>
+          <button class="btn btn-primary" id="sendLookBtn">Consultar Look</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="colecao" class="reveal">
+      <div class="section-header">
+        <h2>Coleção DB Homem</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="toolbar">
+        <input type="search" id="searchInput" class="search-input" placeholder="Buscar peça (ex.: linho, oversized, sarja)..." />
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">Todos</button>
+          <button class="filter-btn" data-filter="camisas">Camisas</button>
+          <button class="filter-btn" data-filter="bermudas">Bermudas</button>
+          <button class="filter-btn" data-filter="casual">Casual</button>
+          <button class="filter-btn" data-filter="classico">Clássico</button>
+          <button class="filter-btn" data-filter="social">Social</button>
+        </div>
+      </div>
+
+      <div class="catalog-grid" id="catalogGrid"></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="productModal" aria-hidden="true">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="Fechar">&times;</button>
+      <p style="color: var(--gold); font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase;" id="modalStyle"></p>
+      <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 2rem; margin: 4px 0 10px;" id="modalTitle"></h3>
+      <p style="color: var(--text-muted); font-size: 0.88rem;" id="modalDesc"></p>
+      <div class="sizes" id="sizeGroup">
+        <button type="button" class="size-btn active" data-size="P">P</button>
+        <button type="button" class="size-btn" data-size="M">M</button>
+        <button type="button" class="size-btn" data-size="G">G</button>
+        <button type="button" class="size-btn" data-size="GG">GG</button>
+      </div>
+      <a id="modalWhatsapp" class="btn btn-primary" style="width: 100%; text-align: center;" target="_blank" rel="noopener">
+        Consultar no WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <footer id="contato">
+    <div class="footer-grid">
+      <div class="footer-item">
+        <h4>Localização</h4>
+        <p>Rua Clevelândia, 1560</p>
+        <p>Francisco Beltrão</p>
+        <button type="button" class="copy-btn" data-copy="Rua Clevelândia, 1560 - Francisco Beltrão">Copiar endereço</button>
+      </div>
+      <div class="footer-item">
+        <h4>Contato</h4>
+        <a href="https://wa.me/554691016060" target="_blank" rel="noopener">46 9101-6060 (WhatsApp)</a><br>
+        <button type="button" class="copy-btn" data-copy="46 9101-6060">Copiar WhatsApp</button>
+      </div>
+      <div class="footer-item">
+        <h4>Instagram</h4>
+        <a href="https://instagram.com/db.homem" target="_blank" rel="noopener">@db.homem</a>
+      </div>
+    </div>
+    <p class="copyright">© 2026 DB Homem — Todos os direitos reservados.</p>
+  </footer>
+
+  <div class="float-actions">
+    <a class="float-btn" href="https://wa.me/554691016060?text=Ol%C3%A1!%20Vim%20pelo%20cat%C3%A1logo%20DB%20Homem." target="_blank" rel="noopener" title="WhatsApp">WA</a>
+    <button type="button" class="float-btn" id="backToTop" title="Voltar ao topo">↑</button>
+  </div>
+
+  <div class="toast" id="toast">Copiado!</div>
+
+  <script>
+    const WHATSAPP_NUMBER = '554691016060';
+
+    const products = [
+      { name: 'Camisa Oversized', category: 'camisas', style: 'casual', image: 'fotos/camisa-oversized.jpg', desc: 'Modelagem ampla, moderna e confortável para o dia a dia.' },
+      { name: 'Camisa Old Money', category: 'camisas', style: 'classico', image: 'fotos/camisa-old-money.jpg', desc: 'Visual atemporal, elegante e sofisticado.' },
+      { name: 'Camisa On Side', category: 'camisas', style: 'casual', image: 'fotos/camisa-on-side.jpg', desc: 'Versátil e alinhada para diferentes ocasiões.' },
+      { name: 'Camisa Text/Simples', category: 'camisas', style: 'casual', image: 'fotos/camisa-text-simples.jpg', desc: 'Toque leve com textura discreta e minimalista.' },
+      { name: 'Camisa Texturizada', category: 'camisas', style: 'classico', image: 'fotos/camisa-texturizada.jpg', desc: 'Destaque sutil no tecido que eleva qualquer look.' },
+
+      { name: 'Bermuda Jeans', category: 'bermudas', style: 'casual', image: 'fotos/bermuda-jeans.jpg', desc: 'Clássica, resistente e fácil de combinar.' },
+      { name: 'Bermuda On Side', category: 'bermudas', style: 'casual', image: 'fotos/bermuda-on-side.jpg', desc: 'Praticidade e caimento moderno.' },
+      { name: 'Bermuda Linho', category: 'bermudas', style: 'classico', image: 'fotos/bermuda-linho.jpg', desc: 'Frescor e sofisticação para dias mais quentes.' },
+      { name: 'Bermuda Social', category: 'bermudas', style: 'social', image: 'fotos/bermuda-social.jpg', desc: 'Corte alinhado para produções casuais elegantes.' },
+      { name: 'Bermuda Sarja', category: 'bermudas', style: 'social', image: 'fotos/bermuda-sarja.jpg', desc: 'Versátil e confortável, do passeio ao evento.' }
+    ];
+
+    let currentFilter = 'all';
+    let currentSearch = '';
+    let selectedProduct = null;
+    let selectedSize = 'P';
+
+    const grid = document.getElementById('catalogGrid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const searchInput = document.getElementById('searchInput');
+
+    function waUrl(text) {
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function renderProducts() {
+      grid.innerHTML = '';
+      const filtered = products.filter(p => {
+        const matchesFilter = currentFilter === 'all' || p.category === currentFilter || p.style === currentFilter;
+        const matchesSearch = p.name.toLowerCase().includes(currentSearch) || p.desc.toLowerCase().includes(currentSearch);
+        return matchesFilter && matchesSearch;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = '<p style="grid-column: 1 / -1; text-align: center; color: var(--text-muted);">Nenhuma peça encontrada para esse filtro.</p>';
+        return;
+      }
+
+      filtered.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.style.animationDelay = `${Math.min(index * 55, 340)}ms`;
+        card.innerHTML = `
+          <div class="product-visual">
+            <span class="badge">${item.style}</span>
+            <img src="${item.image}" alt="${item.name}" loading="lazy" />
+            <span class="product-placeholder" style="display:none;">${item.name}</span>
+          </div>
+          <div class="product-info">
+            <h4>${item.name}</h4>
+            <p>${item.desc}</p>
+            <div class="product-actions">
+              <button type="button" class="btn-sm" data-open-modal="${item.name}">Tamanho</button>
+              <a class="product-link" href="${waUrl(`Olá! Tenho interesse na ${item.name} do catálogo DB Homem.`)}" target="_blank" rel="noopener">
+                WhatsApp →
+              </a>
+            </div>
+          </div>
+        `;
+
+        const img = card.querySelector('img');
+        const placeholder = card.querySelector('.product-placeholder');
+        img.addEventListener('error', () => {
+          img.style.display = 'none';
+          placeholder.style.display = 'block';
+        });
+
+        grid.appendChild(card);
+      });
+
+      grid.querySelectorAll('[data-open-modal]').forEach(btn => {
+        btn.addEventListener('click', () => openModal(btn.dataset.openModal));
+      });
+    }
+
+    const modal = document.getElementById('productModal');
+    function updateModalLink() {
+      if (!selectedProduct) return;
+      document.getElementById('modalWhatsapp').href = waUrl(
+        `Olá! Tenho interesse na ${selectedProduct.name} (tamanho ${selectedSize}) do catálogo DB Homem.`
+      );
+    }
+
+    function openModal(name) {
+      selectedProduct = products.find(p => p.name === name);
+      if (!selectedProduct) return;
+      selectedSize = 'P';
+      document.querySelectorAll('.size-btn').forEach(b => b.classList.toggle('active', b.dataset.size === 'P'));
+      document.getElementById('modalStyle').textContent = `${selectedProduct.category} • ${selectedProduct.style}`;
+      document.getElementById('modalTitle').textContent = selectedProduct.name;
+      document.getElementById('modalDesc').textContent = selectedProduct.desc;
+      updateModalLink();
+      modal.classList.add('open');
+    }
+
+    document.getElementById('modalClose').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.remove('open'); });
+
+    document.querySelectorAll('.size-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedSize = btn.dataset.size;
+        document.querySelectorAll('.size-btn').forEach(b => b.classList.toggle('active', b === btn));
+        updateModalLink();
+      });
+    });
+
+    const shirtSelect = document.getElementById('shirtSelect');
+    const shortsSelect = document.getElementById('shortsSelect');
+    products.filter(p => p.category === 'camisas').forEach(p => shirtSelect.add(new Option(p.name, p.name)));
+    products.filter(p => p.category === 'bermudas').forEach(p => shortsSelect.add(new Option(p.name, p.name)));
+
+    document.getElementById('sendLookBtn').addEventListener('click', () => {
+      window.open(waUrl(`Olá! Gostaria de consultar o Look Casual: ${shirtSelect.value} + ${shortsSelect.value}.`), '_blank', 'noopener');
+    });
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        filterButtons.forEach(b => b.classList.toggle('active', b === btn));
+        renderProducts();
+      });
+    });
+
+    searchInput.addEventListener('input', e => {
+      currentSearch = e.target.value.trim().toLowerCase();
+      renderProducts();
+    });
+
+    function filterFromCard(style) {
+      document.getElementById('colecao').scrollIntoView({ behavior: 'smooth' });
+      currentFilter = style;
+      filterButtons.forEach(b => b.classList.toggle('active', b.dataset.filter === style));
+      renderProducts();
+    }
+
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    menuToggle.addEventListener('click', () => navMenu.classList.toggle('open'));
+    navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navMenu.classList.remove('open')));
+
+    const header = document.getElementById('siteHeader');
+    const progress = document.getElementById('scrollProgress');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = `${docHeight > 0 ? (y / docHeight) * 100 : 0}%`;
+      header.classList.toggle('scrolled', y > 24);
+    }, { passive: true });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(btn.dataset.copy);
+          showToast('Copiado para a área de transferência');
+        } catch {
+          showToast(btn.dataset.copy);
+        }
+      });
+    });
+
+    document.getElementById('backToTop').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    renderProducts();
+  </script>
+</body>
+</html>
