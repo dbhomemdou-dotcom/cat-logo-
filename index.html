@@ -1,3 +1,41 @@
+Aqui está o seu `index.html` completo com todas as peças enviadas adicionadas ao array `products`, suporte a rotação via CSS (`rotate`) para deixar as bermudas tortas no mesmo sentido, e os nomes de arquivo padronizados dentro de `fotos/`.
+
+### Arquivos que você precisa colocar na pasta `fotos/`
+
+* `fotos/conjunto-jeans-polo-branca.jpg` (a partir de `IMG_9585.jpg`)
+
+
+* `fotos/conjunto-polo-branca-bermuda-preta.jpg` (a partir de `polo.jpg`)
+
+
+* `fotos/camiseta-marrom.jpg` (a partir de `WhatsApp Image 2026-12-02 at 15.31.45 (1).jpeg`)
+
+
+* `fotos/bermuda-marinho-sarja.jpg` (girar ~90° anti-horário)
+
+
+* `fotos/bermuda-bege-texturizada.jpg` (girar 90° horário)
+
+
+* `fotos/bermuda-cinza-linho.jpg` (girar 90° horário)
+
+
+* `fotos/bermuda-off-white.jpg` (girar ~90° anti-horário)
+
+
+* `fotos/bermuda-verde-claro.jpg`
+
+
+* `fotos/bermuda-areia-claro.jpg`
+
+
+* `fotos/bermuda-chumbo.jpg` (girar 90° horário)
+
+
+
+*(Se preferir não usar o CSS de rotação, gire esses 5 arquivos na galeria/editor antes de subir no Netlify e remova a propriedade `rotate` deles.)*
+
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -395,7 +433,15 @@
       display: block;
       transition: transform 0.6s var(--ease);
     }
+    .product-visual img.rot-cw {
+      transform: rotate(90deg) scale(1.22);
+    }
+    .product-visual img.rot-ccw {
+      transform: rotate(-90deg) scale(1.22);
+    }
     .product-card:hover .product-visual img { transform: scale(1.06); }
+    .product-card:hover .product-visual img.rot-cw { transform: rotate(90deg) scale(1.28); }
+    .product-card:hover .product-visual img.rot-ccw { transform: rotate(-90deg) scale(1.28); }
 
     .product-placeholder {
       font-family: 'Cormorant Garamond', serif;
@@ -762,6 +808,7 @@
     const WHATSAPP_NUMBER = '554691016060';
 
     const products = [
+      // Peças já existentes
       { name: 'Camisa Oversized', category: 'camisas', style: 'casual', image: 'fotos/camisa-oversized.jpg', desc: 'Modelagem ampla, moderna e confortável para o dia a dia.' },
       { name: 'Camisa Old Money', category: 'camisas', style: 'classico', image: 'fotos/camisa-old-money.jpg', desc: 'Visual atemporal, elegante e sofisticado.' },
       { name: 'Camisa On Side', category: 'camisas', style: 'casual', image: 'fotos/camisa-on-side.jpg', desc: 'Versátil e alinhada para diferentes ocasiões.' },
@@ -772,7 +819,20 @@
       { name: 'Bermuda On Side', category: 'bermudas', style: 'casual', image: 'fotos/bermuda-on-side.jpg', desc: 'Praticidade e caimento moderno.' },
       { name: 'Bermuda Linho', category: 'bermudas', style: 'classico', image: 'fotos/bermuda-linho.jpg', desc: 'Frescor e sofisticação para dias mais quentes.' },
       { name: 'Bermuda Social', category: 'bermudas', style: 'social', image: 'fotos/bermuda-social.jpg', desc: 'Corte alinhado para produções casuais elegantes.' },
-      { name: 'Bermuda Sarja', category: 'bermudas', style: 'social', image: 'fotos/bermuda-sarja.jpg', desc: 'Versátil e confortável, do passeio ao evento.' }
+      { name: 'Bermuda Sarja', category: 'bermudas', style: 'social', image: 'fotos/bermuda-sarja.jpg', desc: 'Versátil e confortável, do passeio ao evento.' },
+
+      // Novas peças enviadas
+      { name: 'Camiseta Marrom', category: 'camisas', style: 'casual', image: 'fotos/camiseta-marrom.jpg', desc: 'Modelagem limpa e cor sóbria para composições versáteis.' },
+      { name: 'Conjunto Jeans + Polo Branca', category: 'camisas', style: 'casual', image: 'fotos/conjunto-jeans-polo-branca.jpg', desc: 'Combinação pronta de polo branca com bermuda jeans.' },
+      { name: 'Conjunto Polo Branca + Bermuda Preta', category: 'camisas', style: 'classico', image: 'fotos/conjunto-polo-branca-bermuda-preta.jpg', desc: 'Contraste elegante de polo branca com bermuda preta.' },
+
+      { name: 'Bermuda Sarja Marinho', category: 'bermudas', style: 'social', image: 'fotos/bermuda-marinho-sarja.jpg', rotate: 'ccw', desc: 'Corte alinhado com acabamento firme para o dia a dia.' },
+      { name: 'Bermuda Texturizada Bege', category: 'bermudas', style: 'casual', image: 'fotos/bermuda-bege-texturizada.jpg', rotate: 'cw', desc: 'Cós elástico com cordão e tecido texturizado confortável.' },
+      { name: 'Bermuda Linho Cinza', category: 'bermudas', style: 'classico', image: 'fotos/bermuda-cinza-linho.jpg', rotate: 'cw', desc: 'Leveza e caimento natural para dias quentes.' },
+      { name: 'Bermuda Off-White', category: 'bermudas', style: 'casual', image: 'fotos/bermuda-off-white.jpg', rotate: 'ccw', desc: 'Visual clean com ajuste por cordão e toque macio.' },
+      { name: 'Bermuda Verde Claro', category: 'bermudas', style: 'casual', image: 'fotos/bermuda-verde-claro.jpg', desc: 'Tom claro refrescante com cintura elástica.' },
+      { name: 'Bermuda Areia Claro', category: 'bermudas', style: 'classico', image: 'fotos/bermuda-areia-claro.jpg', desc: 'Neutra e fácil de combinar com camisas ou polos.' },
+      { name: 'Bermuda Chumbo', category: 'bermudas', style: 'casual', image: 'fotos/bermuda-chumbo.jpg', rotate: 'cw', desc: 'Cinza escuro versátil com bolso lateral e cordão.' }
     ];
 
     let currentFilter = 'all';
@@ -810,13 +870,14 @@
       }
 
       filtered.forEach((item, index) => {
+        const rotClass = item.rotate === 'cw' ? 'rot-cw' : item.rotate === 'ccw' ? 'rot-ccw' : '';
         const card = document.createElement('div');
         card.className = 'product-card';
         card.style.animationDelay = `${Math.min(index * 55, 340)}ms`;
         card.innerHTML = `
           <div class="product-visual">
             <span class="badge">${item.style}</span>
-            <img src="${item.image}" alt="${item.name}" loading="lazy" />
+            <img src="${item.image}" alt="${item.name}" class="${rotClass}" loading="lazy" />
             <span class="product-placeholder" style="display:none;">${item.name}</span>
           </div>
           <div class="product-info">
@@ -950,3 +1011,5 @@
   </script>
 </body>
 </html>
+
+```
